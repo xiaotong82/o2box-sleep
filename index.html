@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#102d46">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="从到点困、躺下静、一觉稳、醒来爽里选一个小习惯，做张自己的好睡卡。">
+<meta property="og:title" content="今晚，从哪一环开始？｜好睡空间">
+<meta property="og:description" content="从睡前到晨起，挑一个适合自己的小习惯，生成好睡卡。">
+<title>好睡四环 · 生成我的好睡卡｜O2BOX 好睡空间</title>
+<style>
+:root{--ink:#122f44;--text:#344f60;--sub:#526c78;--teal:#146461;--light:#dce5e4;--sand:#fbfaf6;--gold:#98672f;--song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif}
+*{box-sizing:border-box}
+html{background:var(--sand);-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{color:var(--ink);margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;line-height:1.65}
+button,a,input,summary{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{appearance:none;-webkit-appearance:none;border:none;background:none;padding:0;color:inherit;cursor:pointer}button:active{opacity:.72}
+:focus-visible{outline:3px solid #bd8646;outline-offset:3px}a{color:var(--teal);text-decoration:none}
+h1,h2,h3,p,figure{margin:0}svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex-shrink:0}
+.icon{width:21px;height:21px}.wrap{width:min(100% - 40px,920px);margin:auto}
+header{height:295px;position:relative;background:linear-gradient(180deg,#0b223b 0%,#214565 53%,#d59d85 84%,#15324a 100%);color:white;isolation:isolate;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.mast{display:flex;align-items:center;justify-content:space-between;height:65px;padding-top:env(safe-area-inset-top);border-bottom:1px solid #ffffff30;letter-spacing:.12em}
+.brand{display:flex;align-items:center;font-size:13px;font-weight:500;white-space:nowrap}
+.brand strong{font-family:Arial,sans-serif;font-weight:700;letter-spacing:1px;font-size:17px}
+.brand i{display:block;width:1px;height:15px;margin:0 11px;background:#fff9}
+#give{display:flex;height:42px;align-items:center;gap:6px;font-size:13px;color:#fdf8ed}
+#give svg{width:16px;height:16px}
+.intro{margin-top:37px;text-shadow:0 2px 12px #04193155}
+.kicker{font-size:12px;letter-spacing:.18em;color:#ffe1a7;font-weight:600;display:flex;align-items:center;gap:9px}
+.kicker:before{content:'';width:21px;height:1px;background:#e6c898}
+h1,h2{font-family:var(--song);font-weight:700;line-height:1.4}
+h1{font-size:clamp(24px,6.55vw,32px);margin:9px 0 6px;letter-spacing:.025em;color:#fffdf5}
+.intro p{font-size:13px;letter-spacing:.035em;color:#fff9ed}
+#rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:-28px auto 0;background:#fffefa;border-radius:16px;position:relative;box-shadow:0 8px 24px #102f4210,0 1px 3px #102f420b;isolation:isolate}
+.ring{display:flex;align-items:center;flex-direction:column;padding:16px 1px 13px;color:#526a78;position:relative}
+.ring svg{width:29px;height:29px;margin-bottom:5px;color:#6e8998;stroke-width:1.45}
+.ring strong{font-family:var(--song);letter-spacing:.06em;font-size:17px;line-height:1.6}
+.ring small{font-size:11.5px;color:#667b84}
+.ring+.ring:before{content:"";height:44%;width:1px;position:absolute;left:0;top:32%;background:#dde2de}
+.ring[aria-selected=true]{color:#163d53}
+.ring[aria-selected=true] small,.ring[aria-selected=true] svg{color:var(--gold)}
+.ring[aria-selected=true]:after{content:"";width:44px;bottom:0;height:3px;border-radius:5px 5px 0 0;position:absolute;background:#c48b46}
+#indicator{position:absolute;inset:0 auto 0 0;border-radius:15px;width:25%;background:linear-gradient(#fffaf0,#faefd9);z-index:-1;transition:transform .3s ease;transform:translateX(100%)}
+main{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+.content{padding-top:32px}.steps{display:flex;justify-content:space-between;align-items:center}
+.label{font-size:12px;letter-spacing:.1em;font-weight:600;color:var(--gold)}
+h2{font-size:24px;margin:7px 0 8px;letter-spacing:.015em}
+#why{font-size:15px;line-height:1.85;color:var(--text);margin:0 0 20px;min-height:3.7em}
+#next{font-size:13px;display:inline-flex;align-items:center;gap:5px;color:var(--teal);min-height:40px;margin:-9px 0}
+#next .icon{width:16px;height:16px}
+.habit{background:#e8f1ee;padding:18px 18px 16px;position:relative;border-radius:15px;overflow:hidden}
+.habit-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.when{display:flex;gap:7px;align-items:center;color:var(--teal);font-size:13px;font-weight:600}
+.when strong{font-size:22px;font-weight:600;line-height:1.2;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+.when svg{width:18px;height:18px}
+#count{display:flex;align-items:center;gap:5px}
+#count i{width:5px;height:5px;background:#bed3d0;border-radius:4px}
+#count i.now{width:16px;background:var(--teal)}
+#tip{font-size:16px;line-height:1.8;margin:12px 0 16px;color:#183e42;min-height:3.6em}
+.bedline{display:flex;align-items:center;justify-content:space-between;gap:5px;padding-top:12px;border-top:1px solid #b9d1ca}
+.bedline>span{font-size:13px;color:#456561}
+#bed{background:#fffef9;border-radius:8px;color:#114d4a;font-size:16px;font-weight:600;padding:4px 12px;line-height:30px;display:flex;align-items:center;gap:8px;min-height:40px}
+#bed svg{width:14px;height:14px}
+#opt{padding-top:30px}
+#opt-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#opt-head h2{font-size:21px;margin:0}
+#opt-head>span{font-size:12px;color:var(--sub)}
+#reason{margin-top:9px;line-height:1.75;color:var(--text);font-size:14px}
+#options{margin:16px 0 0}
+.product{border-top:1px solid #d1dcd9}
+.product:last-child{border-bottom:1px solid #d1dcd9}
+.toggle{display:flex;align-items:center;text-align:left;width:100%;padding:17px 0;gap:12px}
+.symbol{height:44px;width:44px;display:grid;place-items:center;flex-shrink:0;background:#e7eeef;border-radius:50%;color:#224e65}
+.symbol svg{width:26px;height:26px;stroke-width:1.45}
+[data-p="1"] .symbol{color:#156360;background:#e4f0ea}
+[data-p="2"] .symbol{color:#906033;background:#f6ebd9}
+.toggle b{font-weight:600;display:block;font-size:15px}
+.toggle small{font-size:12.5px;color:var(--sub);display:block;margin-top:2px}
+.caret{width:17px;height:17px;transition:transform .25s;margin-left:auto}
+[aria-expanded=true] .caret{transform:rotate(180deg)}
+.pbody{padding:0 0 19px 1px;font-size:14px;color:var(--text)}
+.pbody p{margin-bottom:11px;line-height:1.8}
+.pbody b{color:var(--ink)}
+.pbody .minor{color:var(--sub);font-size:13px}
+.interest{color:var(--teal);font-size:13.5px;padding:9px 15px;border:1px solid #8db0a9;border-radius:26px;margin-top:3px}
+.interest[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+footer{padding-top:28px;color:#536c78;font-size:12px;line-height:1.85}
+footer h3{font-size:13px;display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:5px}
+footer svg{width:15px;height:15px}
+footer a{color:#54727e;display:inline-block;padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+footer a+a{margin-left:16px}
+.dock{position:fixed;bottom:0;left:0;right:0;background:#fffefa;box-shadow:0 -4px 24px #1b40500a;border-top:1px solid #e1e6df;padding:11px 0 calc(11px + env(safe-area-inset-bottom));z-index:4}
+.dock .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.dock p{color:var(--sub);font-size:11.5px}
+.dock b{font-weight:600;font-size:14.5px;color:var(--ink);display:block;margin-bottom:1px}
+.primary,.alternative{border-radius:30px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 21px;min-height:49px}
+.primary{background:var(--ink);color:#fffef9}
+.primary svg{width:20px;height:20px}
+.alternative{border:1px solid #95aca7;color:var(--teal)}
+.dock .primary{min-width:48%}
+[hidden]{display:none!important}
+#overlay{position:fixed;inset:0;z-index:8;background:#081d33a3;display:flex;justify-content:center;align-items:end;padding-top:max(14px,env(safe-area-inset-top))}
+#sheet{max-height:100%;overflow:auto;width:min(100%,460px);background:#fcfbf7;border-radius:24px 24px 0 0;padding:0 21px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#sheetHead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fcfbf7;padding:14px 0 9px;z-index:1}
+#sheetHead h2{font-size:21px}
+#close{height:38px;width:38px;background:#edf1ef;border-radius:50%;display:grid;place-items:center}
+#help,#clockNote,.hint{color:var(--sub);font-size:13.5px;line-height:1.75;margin-bottom:14px}
+#saved{display:block;width:auto;height:auto;max-width:100%;max-height:51vh;border-radius:12px;box-shadow:0 4px 16px #132a4522;margin:0 auto 17px;-webkit-touch-callout:default;user-select:auto}
+.sheetActions{display:flex;gap:10px;margin:6px 0 10px}.sheetActions>*{flex:1;padding:12px 8px;font-size:14px}
+#fallback{border:1px solid #bacaca;background:white;color:var(--ink);width:100%;font-size:15px;line-height:1.65;border-radius:9px;margin-top:9px;padding:12px;resize:none;user-select:text;-webkit-user-select:text}
+#status{font-size:13px;color:var(--teal);text-align:center;min-height:1.6em;line-height:1.5}
+#times{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0}
+#times label{display:flex;align-items:center;gap:8px;font-size:15px}
+#times select{font-size:24px;font-weight:600;color:var(--ink);background:#f1f5f3;border:1px solid #bcd1cc;padding:10px;min-width:86px;border-radius:12px}
+#confirm{width:100%}
+#giftTitle{background:#e8f1ed;border-radius:13px;padding:17px;color:#205451;font-weight:600;margin:17px 0}
+#giftLink{width:100%}
+body.locked{overflow:hidden}
+@media(max-width:370px){
+ .wrap{width:calc(100% - 30px)}header{height:276px}.intro{margin-top:31px}.intro p{font-size:12px}
+ .ring small{font-size:10.5px}.ring strong{font-size:15px}.ring svg{width:25px;height:25px}
+ h2{font-size:21.5px}#opt-head h2{font-size:19px}.dock .primary{padding:13px 14px;font-size:14px}.dock .wrap{gap:6px}
+ .dock p{font-size:10.8px}.dock b{font-size:13.5px}
+ #tip{font-size:15px}.habit{padding:16px 14px}#sheet{padding-left:16px;padding-right:16px}
+}
+@media(min-width:600px){
+ header{height:336px}.intro{margin-top:48px}h1{font-size:36px}.intro p{font-size:15px}
+ .mast{height:72px}.brand{font-size:15px}.brand strong{font-size:20px}
+ .ring{padding:20px 0}.ring small{font-size:13px}.ring strong{font-size:20px}
+ #overlay{align-items:center;padding:25px}#sheet{border-radius:22px}
+ .dock .primary{min-width:224px}.dock b{display:inline;margin-right:16px}.dock p{font-size:13px}
+ .dock .wrap{padding:0 6px}.habit{padding:23px 27px}
+}
+@media(min-width:830px){
+ .content{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding-top:42px}
+ #opt{padding-top:0}.ring{display:grid;align-items:center;grid-template-columns:45px auto;grid-template-rows:28px 23px;justify-content:center;column-gap:6px;text-align:left}
+ .ring svg{grid-row:1/3;width:36px;height:36px;margin-bottom:0}
+ .ring[aria-selected=true]:after{width:65%;left:18%}
+ .ring small{grid-column:2}.steps{margin-top:4px}
+ h2{font-size:28px;margin-top:14px}#why{font-size:16px}.habit{margin-top:24px}
+ .pbody{padding-left:56px}footer{border-top:1px solid #d1dcd9;margin-top:32px;padding-top:19px}
+ .product:last-child{border-bottom:0}.dock{padding:14px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M21 5v6h-6M3 19v-6h6"/><path d="M21 11a9.5 9.5 0 0 0-16.5-5M3 13a9.5 9.5 0 0 0 16.5 5"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M3 21l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7h.01M12 11v6"/></symbol>
+<symbol id="i-watch" viewBox="0 0 32 32"><rect x="6" y="7" width="20" height="18" rx="5"/><path d="m10 7 1-5h10l1 5m-12 18 1 5h10l1-5M26 13h2v4h-2M10 16h3l2-4 3 8 2-4h2"/></symbol>
+<symbol id="i-drink" viewBox="0 0 32 32"><rect x="6" y="8" width="9" height="21" rx="3"/><rect x="7.5" y="4" width="6" height="4" rx="1"/><path d="M6 14h9M6 23h9M20 11h6v5a4 4 0 0 1-8 0v-5h2Zm2 9v7m-3 0h6"/></symbol>
+<symbol id="i-pod" viewBox="0 0 32 32"><rect x="2" y="7" width="28" height="18" rx="7"/><circle cx="11" cy="16" r="5"/><path d="M22 8v16m-3-9v2m-11 8v3m16-3v3M6 28h20"/></symbol>
+</defs></svg>
+<header>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="mast"><div class="brand"><strong>O2BOX</strong><i></i>好睡空间</div><button id="give"><svg class="icon"><use href="#i-send"/></svg>分享这一环</button></div>
+<div class="intro"><div class="kicker">好睡四环</div><h1>今晚，从哪一环开始？</h1><p>点选一个小习惯，做张自己的好睡卡。</p></div>
+</div>
+</header>
+<main class="wrap">
+<div id="rings" role="tablist" aria-label="选择睡眠环节">
+<div id="indicator" aria-hidden="true"></div>
+<button class="ring" role="tab" aria-selected="false" id="r0" aria-controls="guide"><svg viewBox="0 0 32 32"><path d="M12 3a13.4 13.4 0 1 0 16 17A13 13 0 0 1 12 3Z" fill="currentColor" fill-opacity=".16"/><path d="M23 3v8m-4-4h8m-2 6v3m-1.5-1.5h3"/></svg><strong>到点困</strong><small>规律作息</small></button>
+<button class="ring" role="tab" aria-selected="true" id="r1" aria-controls="guide"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M16 3a13 13 0 0 0 0 26Z" fill="currentColor"/></svg><strong>躺下静</strong><small>睡前放松</small></button>
+<button class="ring" role="tab" aria-selected="false" id="r2" aria-controls="guide"><svg viewBox="0 0 32 32"><circle cx="16" cy="13" r="10" fill="currentColor" fill-opacity=".22"/><path d="M3 23h26M8 27h16m-11 3h6"/></svg><strong>一觉稳</strong><small>少些打扰</small></button>
+<button class="ring" role="tab" aria-selected="false" id="r3" aria-controls="guide"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8.3" fill="currentColor" fill-opacity=".3"/><path d="M16 1v4m0 22v4M1 16h4m22 0h4M5 5l3 3m16 16 3 3M5 27l3-3M24 8l3-3"/></svg><strong>醒来爽</strong><small>晨间节奏</small></button>
+</div>
+<div role="tabpanel" id="guide" aria-labelledby="r1" class="content">
+<section>
+<div class="steps"><div class="label" id="stage">第二环 · 躺下静</div><button id="next"><svg class="icon"><use href="#i-next"/></svg>换个小习惯</button></div>
+<div aria-live="polite"><h2 id="headline"></h2><p id="why"></p></div>
+<div class="habit">
+<div class="habit-head"><div class="when"><svg class="icon"><use href="#i-clock"/></svg><strong id="moment"></strong><span id="offset"></span></div><div id="count" aria-hidden="true"></div></div>
+<p id="tip"></p>
+<div class="bedline"><span>计划就寝时间</span><button id="bed" aria-label="调整计划就寝时间"><time id="timeText">23:00</time><svg class="icon"><use href="#i-edit"/></svg></button></div>
+</div>
+</section>
+<section id="opt">
+<div id="opt-head"><h2>也可以这样搭配</h2><span>按需了解 · 可不选</span></div>
+<p id="reason"></p><div id="options"></div>
+</section>
+</div>
+<footer><h3><svg><use href="#i-info"/></svg>温馨提示</h3>
+<p>这是日常作息参考，不能代替医学检查和治疗。若睡眠中出现呼吸停顿、憋醒或明显的日间嗜睡，请先咨询医生。</p>
+<p>所选时间和习惯只在当前页面使用。好睡卡由你决定是否分享。</p>
+<a href="https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits" rel="noreferrer noopener" target="_blank">作息建议来源 · NHLBI</a><a href="https://www.nhlbi.nih.gov/health/sleep-apnea/symptoms" rel="noreferrer noopener" target="_blank">睡眠呼吸资料</a>
+</footer>
+</main>
+<div class="dock"><div class="wrap"><p><b id="planState"></b><span id="extra">可保存，或发给健管师</span></p><button class="primary" id="make">生成我的好睡卡<svg class="icon"><use href="#i-right"/></svg></button></div></div>
+<div id="overlay" hidden><div role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" id="sheet">
+<div id="sheetHead"><h2 id="sheetTitle"></h2><button id="close" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+<div id="settime" hidden>
+<p id="clockNote">调到习惯的就寝时间，小习惯的开始时间会跟着调整。页面不会设置闹钟。</p>
+<div id="times"><label><select id="hh" aria-label="时"></select>时</label><label><select id="mm" aria-label="分"></select>分</label></div>
+<button class="primary" id="confirm">用这个时间</button>
+</div>
+<div id="result" hidden>
+<p id="help">长按图片保存或转发给健管师，也可复制下方文字，回到微信粘贴发送。</p>
+<img alt="我的好睡卡" id="saved">
+<div class="sheetActions"><button class="primary" id="copyText">复制计划给健管师</button><button class="alternative" id="change">继续调整</button></div>
+</div>
+<div id="sharing" hidden><p class="hint">复制链接发到微信，对方打开就能看到这一环。链接只包含环节和小习惯，不含就寝时间或想了解的项目。</p><div id="giftTitle"></div><button class="primary" id="giftLink">复制这一环的链接</button></div>
+<div id="status" aria-live="polite"></div>
+<textarea aria-label="长按复制文字" id="fallback" rows="4" readonly hidden></textarea>
+</div></div>
+<noscript>请在支持 JavaScript 的浏览器里打开，以切换好睡四环和生成卡片。</noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const webRoot="https://xiaotong82.github.io/o2box-sleep/";
+const stageNames=['到点困','躺下静','一觉稳','醒来爽'];
+const activities=[
+ [
+ ['给今天定一个收尾时间','把休息也写进日程。到了约定的时间，今天能做的事就先到这里。',60,'把手头的事收尾，调暗灯光。剩下的时间留给洗漱、阅读，或安静地坐一会儿。'],
+ ['让卧室慢慢暗下来','不用一次改变整套作息。先从每晚固定的一个动作开始。',45,'关掉房间的大灯，留一盏柔和的小灯。把明亮的屏幕放到一边。'],
+ ['让明早有个固定的起点','有规律的起床时间，有助于维持稳定的睡眠节奏。',30,'定好明天的起床闹钟，尽量和平常保持一致。再看看今晚有没有给睡眠留够时间。']
+ ],
+ [
+ ['把明天的事留给明天','一天忙完，脑子里还装着不少事。给它们找个地方放下，再留一点时间给自己。',30,'在纸上写下明天最重要的一件事。合上本子，给自己留十分钟安静时间。'],
+ ['给手机也安排一个休息日程','睡前少一点信息，给自己多一点从忙碌转入休息的时间。',60,'把手机放到伸手够不到的地方。接下来的时间，听点轻音乐，或者翻几页纸质书。'],
+ ['留一小段没有任务的时间','放松没有标准答案。选一件熟悉、轻松、随时能停下来的小事。',20,'找个舒服的位置坐一会儿，放松肩膀。听完一首喜欢的慢歌，再准备睡觉。']
+ ],
+ [
+ ['让夜里少一点打扰','有些干扰可以提前处理。睡前花几分钟收拾一下，入夜后就能少操一份心。',15,'开启手机勿扰模式，保留闹钟和重要来电提醒。把屏幕朝下放好。'],
+ ['给卧室做一次减法','光线和声音都可能打断休息，先处理最容易改变的一处。',20,'拉好窗帘，关掉不需要的灯光和声音。夜间需要走动的地方，保留安全照明。'],
+ ['把床边收拾得舒服些','把睡觉的地方留给休息。今晚只需要整理床边的一小块空间。',30,'把工作用品和电子设备移开，整理好枕头、被子，保持卧室安静、凉爽。']
+ ],
+ [
+ ['给明早留一段从容的时间','早晨的节奏，可以从前一晚开始准备。少做一个临时决定，就能多一点从容。',25,'把明早的衣物和随身物品放在一起。起床后拉开窗帘，给自己几分钟接触自然光。'],
+ ['为明早的散步留个位置','把简单的小事安排在熟悉的日常活动旁边，更容易记住。',30,'把出门的鞋放好。明天早餐后，如果天气合适，就到户外走一会儿。'],
+ ['让起床后的第一件事简单点','不用一醒来就处理信息，先给新的一天留一点空间。',15,'把手机放到床外，定好闹钟。明早起床先拉开窗帘、洗漱，再处理消息。']
+ ]
+];
+const intro=[
+ '先从固定作息开始。习惯睡前喝点东西时，可按标签了解 SLP 小银瓶。',
+ '喜欢有明确起止时间的休息方式，可以了解频愈。睡前饮品是另一个独立选择。',
+ '这一环先照顾睡眠环境。夜里醒来，无需追加穿戴或饮品。氧舱可另作日间到店休息的选择。',
+ '白天想留一段安静时间，可以了解门店氧舱。餐前饮品按日常习惯单独考虑。'
+];
+const services=[
+ {name:'频愈「睡得香」',short:'频愈居家穿戴',icon:'watch',subtitle:'居家穿戴 · 给睡前留一段时间',body:'<p>如果在家很难停下手里的事，可以把一次穿戴的开始和结束，当作一段专门留给休息的时间。</p><p>按品牌资料，这套程序涵盖四环，20 个频率中有 8 个围绕睡前放松设计。这是设计分组，实际感受因人而异。</p><p class="minor">先确认设备适用性，按说明使用。频愈与氧舱分时安排，穿戴设备留在舱外。</p>'},
+ {name:'AURAFIT 植物饮品',short:'AURAFIT 两款饮品',icon:'drink',subtitle:'睡前或餐前 · 按习惯选配',body:'<p><b>SLP 小银瓶</b>　包装资料标示睡前饮用，列有酸枣仁粉、莲子粉等。可把它放在晚间放松之后，也可以只保留安静的睡前时段。</p><p><b>DTX 小净瓶</b>　包装资料标示餐前饮用，列有沙棘粉、葛根粉等。餐前和睡前各有场景，不必两款一起用。</p><p class="minor">实际配料、适用人群和饮用方式以现售标签为准。DTX 包装资料不推荐孕妇、哺乳期妇女及婴幼儿食用。</p>'},
+ {name:'O2BOX 氧舱',short:'氧舱到店体验',icon:'pod',subtitle:'日间到店 · 预留独立的休息空间',body:'<p>如果家里或办公室常有人打扰，可把白天一段完整的休息时间留给自己。和居家穿戴不同，门店提供独立场地及现场人员看护。</p><p class="minor">先按门店要求核实血压及设备适用性，条件明确后再体验。氧舱不能替代睡眠监测或治疗。</p>'}
+];
+const skyColors=[
+ ['#252348','#6d547b','#de8677','#ffc78c','#a36279','#684369','#38365c','#1a2841'],
+ ['#081d36','#213f60','#847588','#f5b98b','#7d697e','#455478','#253e5a','#0b253e'],
+ ['#041629','#123656','#34637f','#88b7c0','#386182','#234866','#15364f','#081f33'],
+ ['#15365a','#48758e','#e5a479','#ffdc95','#b17f79','#795f71','#395371','#182f46']
+];
+function paint(canvas,w,h,idx,ratio,poster){
+ canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ const g=canvas.getContext('2d');g.scale(ratio,ratio);
+ const pal=skyColors[idx],horizon=h*.818;
+ let seed=76431;
+ function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ function grad(y,z,arr){const q=g.createLinearGradient(0,y,0,z);arr.forEach(p=>q.addColorStop(p[0],p[1]));g.fillStyle=q;g.fillRect(0,y,w,z-y+1)}
+ function disk(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+ function line(x,y,u,v,c,s){g.strokeStyle=c;g.lineWidth=s;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+ grad(0,horizon,[[0,pal[0]],[.48,pal[1]],[.79,pal[2]],[1,pal[3]]]);
+ const mx=poster?w*.827:(w>950?w/2+Math.min(w*.29,365):w*.835);
+ const my=poster?h*.44:h*(w<600?.39:.412),r=Math.min(w*.069,h*.121)+(poster?1:0);
+ for(let i=0;i<Math.round(w*.35);i++){
+  const x=rand()*w,y=rand()*h*.74;
+  if(Math.hypot(x-mx,y-my)<r+8)continue;
+  const a=rand()*.52+.12;
+  disk(x,y,rand()*.8+.15,'rgba(255,246,217,'+a+')');
+  if(i%25===0){line(x-2.5,y,x+2.5,y,'#ffeed999',.7);line(x,y-2.5,x,y+2.5,'#ffeed999',.7)}
+ }
+ const halo=g.createRadialGradient(mx,my,r*.25,mx,my,r*3.75);
+ halo.addColorStop(0,'rgba(253,209,129,.38)');halo.addColorStop(1,'rgba(255,207,127,0)');
+ disk(mx,my,r*3.74,halo);
+ for(const f of [1.32,1.43,2.28]){g.beginPath();g.lineWidth=.66;g.strokeStyle='rgba(255,234,191,.39)';g.arc(mx,my,f*r,0,7);g.stroke()}
+ [-2.4,.65,1.96].forEach((angle,i)=>{let dist=[1.43,2.28,1.32][i]*r;disk(mx+Math.cos(angle)*dist,my+Math.sin(angle)*dist,1.38,'#ffdb9a')});
+ const sun=g.createLinearGradient(0,my-r,0,my+r);sun.addColorStop(0,'#fff7dd');sun.addColorStop(1,'#ffc582');
+ disk(mx,my,r,sun);
+ if(idx===0){disk(mx+r*.32,my-r*.25,r*.9,pal[1])}
+ for(let j=0;j<4;j++){
+  g.beginPath();g.moveTo(0,horizon+5);
+  const p1=rand()*6,p2=rand()*6;
+  for(let x=0;x<=w+2;x+=2){
+   const t=x/w,dist=Math.min(1,Math.abs(x-mx)/(w*.43));
+   const a=.033*Math.sin(12*t+p1)+.015*Math.sin(34*t+p2)+.009*Math.sin(73*t+p2)+.003*Math.sin(190*t);
+   const rise=Math.max(.004,(.127-.032*j+.085*dist+.095*Math.pow(t,18)+a-.068*Math.exp(-Math.pow((x-mx)/(.15*w),2)))*(1-.06*j));
+   g.lineTo(x,horizon-h*rise)
+  }
+  g.lineTo(w,horizon+4);g.closePath();g.fillStyle=pal[4+j];g.fill();
+ }
+ grad(horizon,h,[[0,pal[2]],[.13,pal[6]],[1,pal[7]]]);
+ for(let j=0;j<750;j++){
+  const t=Math.pow(rand(),1.6),x=mx+(rand()+rand()-1)*r*(1.5+t*1.6);
+  g.fillStyle='rgba(255,220,151,'+rand()*.46*(1-t)+')';
+  g.fillRect(x,horizon+t*(h-horizon),1+rand()*(3+t*6),.4+rand()*.68);
+ }
+ for(let i=0;i<300;i++){g.fillStyle='rgba(206,229,253,.13)';g.fillRect(rand()*w,horizon+rand()*h*.18,rand()*w*.05,.5)}
+ const haze=g.createLinearGradient(0,0,Math.min(mx,w*.78),0);
+ haze.addColorStop(0,'rgba(5,24,42,.46)');haze.addColorStop(.8,'rgba(6,24,44,.19)');haze.addColorStop(1,'rgba(10,22,41,0)');
+ g.fillStyle=haze;g.fillRect(0,0,w,h);
+}
+const param=new URLSearchParams(location.search);
+let index=['1','2','3','4'].indexOf(param.get('ring'));
+if(index<0) index=1;
+const choices=[0,0,0,0];
+if(['1','2','3'].includes(param.get('pick')))choices[index]=Number(param.get('pick'))-1;
+let bedtime=23*60,want=null,previousFocus=null,copyValue='';
+function now(){return activities[index][choices[index]]}
+function pad(n){return n<10?'0'+n:String(n)}
+function fmt(t){t=(t+1440)%1440;return pad(Math.floor(t/60))+':'+pad(t%60)}
+function drawSky(){
+ const canvas=$('sky');paint(canvas,canvas.clientWidth,canvas.clientHeight,index,Math.min(window.devicePixelRatio||1,2.5),false);
+}
+function renderPlan(){
+ const [title,why,mins,tip]=now(),t=fmt(bedtime-mins);
+ $('headline').textContent=title;$('why').textContent=why;$('tip').textContent=tip;
+ $('timeText').textContent=fmt(bedtime);
+ $('bed').setAttribute('aria-label','调整就寝时间，当前 '+fmt(bedtime));
+ $('moment').textContent=t;
+ $('offset').textContent='睡前 '+mins+' 分钟';
+ $('count').innerHTML=activities[index].map((_,i)=>'<i class="'+(i===choices[index]?'now':'')+'"></i>').join('');
+ $('planState').textContent=stageNames[index]+' · '+t+' 开始';
+ $('extra').textContent=want===null?'可保存，或发给健管师':'想了解'+['频愈穿戴','AURAFIT','氧舱'][want];
+}
+function showProducts(){
+ $('options').innerHTML=[[1,0,2],[0,1,2],[2,0,1],[2,1,0]][index].map(i=>{
+ const s=services[i],isOpen=want===i;
+ return '<article class="product" data-p="'+i+'"><button id="p'+i+'" class="toggle" aria-expanded="'+isOpen+'" aria-controls="pbody'+i+'"><span class="symbol"><svg><use href="#i-'+s.icon+'"/></svg></span><span><b>'+s.name+'</b><small>'+s.subtitle+'</small></span><svg class="caret"><use href="#i-down"/></svg></button><div class="pbody" id="pbody'+i+'"'+(isOpen?'':' hidden')+'>'+s.body+'<button class="interest" aria-pressed="false"></button></div></article>';
+ }).join('');
+ syncInterest()
+}
+function syncInterest(){
+ document.querySelectorAll('.product').forEach(el=>{
+  const i=Number(el.dataset.p),sel=want===i,btn=el.querySelector('.interest');
+  btn.setAttribute('aria-pressed',String(sel));btn.textContent=sel?'✓ 已加入好睡卡 · 取消':want===null?'＋ 我想了解，加入好睡卡':'改为了解这一项';
+ });
+ renderPlan();
+}
+$('options').addEventListener('click',e=>{
+ const a=e.target.closest('button');if(!a)return;
+ const i=Number(a.closest('.product').dataset.p);
+ if(a.classList.contains('interest')){want=want===i?null:i;syncInterest();return}
+ let was=a.getAttribute('aria-expanded')==='true';
+ a.setAttribute('aria-expanded',String(!was));$('pbody'+i).hidden=was;
+});
+function display(i){
+ index=i;
+ $('indicator').style.transform='translateX('+(i*100)+'%)';
+ stageNames.forEach((_,n)=>{const el=$('r'+n);el.setAttribute('aria-selected',String(n===i));el.tabIndex=n===i?0:-1});
+ $('guide').setAttribute('aria-labelledby','r'+i);
+ $('stage').textContent='第'+('一二三四'[i])+'环 · '+stageNames[i];
+ $('reason').textContent=intro[i];showProducts();drawSky()
+}
+stageNames.forEach((_,i)=>{
+ $('r'+i).onclick=()=>display(i);
+ $('r'+i).onkeydown=e=>{let k=({ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3})[e.key];if(typeof k==='number'){e.preventDefault();display(k);$('r'+k).focus()}}
+});
+$('next').onclick=()=>{choices[index]=(choices[index]+1)%3;renderPlan()};
+function openSheet(id,title){
+ previousFocus=document.activeElement;
+ ['settime','result','sharing'].forEach(el=>$(el).hidden=el!==id);
+ $('fallback').hidden=true;$('fallback').value='';$('status').textContent='';
+ $('overlay').hidden=false;document.body.classList.add('locked');$('sheetTitle').textContent=title;$('sheet').scrollTop=0;$('close').focus({preventScroll:true})
+}
+function closeSheet(){
+ $('overlay').hidden=true;document.body.classList.remove('locked');
+ if(previousFocus)previousFocus.focus({preventScroll:true})
+}
+$('close').onclick=$('change').onclick=closeSheet;
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeSheet()});
+document.addEventListener('keydown',e=>{
+ if($('overlay').hidden)return;
+ if(e.key==='Escape')closeSheet();
+ if(e.key==='Tab'){
+ const els=Array.from($('sheet').querySelectorAll('button,select,textarea')).filter(o=>o.offsetHeight>0);
+ const first=els[0],last=els[els.length-1];
+ if((e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===last)){e.preventDefault();(e.shiftKey?last:first).focus()}
+ }
+});
+for(let i=0;i<24;i++)$('hh').add(new Option(pad(i),i));
+for(let i=0;i<60;i+=5)$('mm').add(new Option(pad(i),i));
+$('bed').onclick=()=>{$('hh').value=Math.floor(bedtime/60);$('mm').value=bedtime%60;openSheet('settime','调整就寝时间')};
+$('confirm').onclick=()=>{bedtime=Number($('hh').value)*60+Number($('mm').value);renderPlan();closeSheet()};
+function renderCard(){
+ const canvas=document.createElement('canvas'),top=document.createElement('canvas');
+ const sw=360,sh=507,scale=3;
+ canvas.width=sw*scale;canvas.height=sh*scale;
+ const g=canvas.getContext('2d');
+ g.scale(scale,scale);g.fillStyle='#fcfaf4';g.fillRect(0,0,sw,sh);
+ paint(top,sw,165,index,scale,true);g.drawImage(top,0,0,sw,165);
+ function type(s,x,y,size,col,weight=400,song=false){
+  g.fillStyle=col;g.font=weight+' '+size+'px '+(song?'"Songti SC","Noto Serif CJK SC",serif':'-apple-system,"PingFang SC","Microsoft YaHei",sans-serif');g.fillText(s,x,y);
+ }
+ type('O2BOX   |   好睡空间',23,30,12,'#fff5dd',600);
+ type('我的好睡卡',22,76,28,'#fff9ec',700,true);
+ type('第'+('一二三四'[index])+'环   /   '+stageNames[index],24,104,14,'#ffe5b2',500);
+ const [title,why,mins,tip]=now();
+ type(fmt(bedtime-mins),23,205,24,'#146461',700);
+ type('开始  ·  计划 '+fmt(bedtime)+' 就寝',103,204,13,'#3b5d69');
+ type(title,23,244,20,'#122f44',700,true);
+ const paragraphs=[],chars=Array.from(tip);let row='';
+ g.font='15px -apple-system,"PingFang SC",sans-serif';
+ for(const t of chars){
+  if(g.measureText(row+t).width>299&&!/[，。！、。]/.test(t)){paragraphs.push(row);row=''}
+  row+=t;
+ }
+ paragraphs.push(row);
+ paragraphs.forEach((a,b)=>type(a,23,273+b*24,15,'#354e5e'));
+ g.fillStyle='#e6f0ec';g.fillRect(22,356,316,76);
+ type(want===null?'我的小约定':'也想了解',36,382,12,'#456964',500);
+ type(want===null?'今天只做这一件小事。':services[want].short,36,410,17,'#125a56',600);
+ g.fillStyle='#cfdbd6';g.fillRect(23,455,314,1);
+ type('到点困    ·    躺下静    ·    一觉稳    ·    醒来爽',24,482,12.5,'#546a76',500);
+ return canvas.toDataURL('image/png')
+}
+$('make').onclick=()=>{
+ const [title,why,mins,tip]=now();
+ copyValue='我的好睡卡 · '+stageNames[index]+'\n我计划 '+fmt(bedtime)+' 就寝，'+fmt(bedtime-mins)+' 开始做一件小事。\n'+tip+'\n'+(want===null?'请帮我看看，怎样把这个小习惯坚持下去。':'我也想了解'+services[want].short+'，请把具体介绍发给我。');
+ $('saved').alt=copyValue;$('saved').hidden=false;
+ try{$('saved').src=renderCard();$('help').textContent='长按图片保存或转发给健管师。也可以复制计划，回到微信粘贴发送。'}
+ catch(err){$('saved').hidden=true;$('help').textContent=copyValue}
+ openSheet('result','我的好睡卡');
+};
+$('give').onclick=()=>{
+ copyValue=webRoot+'?ring='+(index+1)+'&pick='+(choices[index]+1);
+ $('giftTitle').textContent=stageNames[index]+' · '+now()[0];openSheet('sharing','分享这一环')
+};
+async function copy(){
+ let done=false;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(copyValue);done=true}}catch(err){}
+ if(!done){
+  const area=$('fallback');area.value=copyValue;area.hidden=false;
+  try{area.focus();area.select();area.setSelectionRange(0,area.value.length);done=!!document.execCommand('copy')}catch(err){}
+  if(done){area.blur();area.hidden=true}
+ }
+ $('status').textContent=done?'已复制，回到微信粘贴发送即可。':'请长按下方文字，选择「全选」和「复制」。';
+ if(!done)$('fallback').scrollIntoView({block:'nearest'})
+}
+$('copyText').onclick=$('giftLink').onclick=copy;
+let resizeId;
+window.addEventListener('resize',()=>{clearTimeout(resizeId);resizeId=setTimeout(drawSky,125)});
+display(index);
+</script>
+</body>
+</html>
